@@ -1,5 +1,7 @@
 package com.classyco.ims.controller;
 
+import com.classyco.ims.dto.DeadStockReportDTO;
+import com.classyco.ims.dto.StockMovementForm;
 import com.classyco.ims.entity.StockMovement;
 import com.classyco.ims.service.StockMovementService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,13 +18,19 @@ public class StockMovementController {
     private StockMovementService stockMovementService;
 
     @PostMapping
-    public StockMovement saveStockMovement(@RequestBody StockMovement stockMovement) {
-        return stockMovementService.saveStockMovement(stockMovement);
+    public StockMovement recordMovement(@RequestBody StockMovementForm form) {
+        return stockMovementService.recordMovement(form);
     }
 
     @GetMapping
     public List<StockMovement> getAllStockMovements() {
         return stockMovementService.getAllStockMovements();
+    }
+
+    // Dead Stock Report
+    @GetMapping("/dead-stock")
+    public List<DeadStockReportDTO> getDeadStockReport() {
+        return stockMovementService.getDeadStockReport();
     }
 
     @GetMapping("/{id}")

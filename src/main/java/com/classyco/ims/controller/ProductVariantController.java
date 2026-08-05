@@ -24,6 +24,10 @@ public class ProductVariantController {
     public List<ProductVariant> getAllProductVariants() {
         return productVariantService.getAllProductVariants();
     }
+    @GetMapping("/low-stock")
+    public List<ProductVariant> getLowStockProducts() {
+        return productVariantService.getLowStockProducts();
+    }
 
     @GetMapping("/{id}")
     public Optional<ProductVariant> getProductVariantById(@PathVariable Long id) {

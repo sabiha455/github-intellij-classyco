@@ -21,6 +21,9 @@ public class ProductVariantService {
     public List<ProductVariant> getAllProductVariants() {
         return productVariantRepository.findAll();
     }
+    public List<ProductVariant> getLowStockProducts() {
+        return productVariantRepository.findLowStockProducts();
+    }
 
     public Optional<ProductVariant> getProductVariantById(Long id) {
         return productVariantRepository.findById(id);
